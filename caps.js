@@ -1,0 +1,28 @@
+// The assessment plan: titles, types and marks only. The papers are not in this file.
+window.CAPS = [
+ {"id":"4i-cap1","kind":"cap","form":"Form 4","term":"I","no":1,"week":4,"type":"Written","covers":"Lessons 1.1 to 1.3","title":"Written test: computers, hardware and storage","marks":20},
+ {"id":"4i-cap2","kind":"cap","form":"Form 4","term":"I","no":2,"week":7,"type":"Group project","covers":"Lessons 1.4 to 1.6","title":"Technology advisers: presentation","marks":20},
+ {"id":"4i-cap3","kind":"cap","form":"Form 4","term":"I","no":3,"week":10,"type":"Group project","covers":"Lessons 1.8 and 1.9","title":"Community survey and data checks","marks":20},
+ {"id":"4i-cap4","kind":"cap","form":"Form 4","term":"I","no":4,"week":12,"type":"Written","covers":"Section 1","title":"Section 1 test: Computer Fundamentals and Information Processing","marks":25},
+ {"id":"4ii-cap1","kind":"cap","form":"Form 4","term":"II","no":1,"week":3,"type":"Written","covers":"Section 2","title":"Section 2 test: Computer Networks and Web Technologies","marks":25},
+ {"id":"4ii-cap2","kind":"cap","form":"Form 4","term":"II","no":2,"week":5,"type":"Group project","covers":"Section 2","title":"Network plan for a community centre","marks":20},
+ {"id":"4ii-cap3","kind":"cap","form":"Form 4","term":"II","no":3,"week":7,"type":"Written","covers":"Section 3","title":"Section 3 test: Social and Economic Impact of ICT","marks":25},
+ {"id":"4ii-cap4","kind":"cap","form":"Form 4","term":"II","no":4,"week":10,"type":"Group project","covers":"Lessons 3.1 to 3.3, 4.1 and 4.2","title":"Cyber safety campaign","marks":20},
+ {"id":"4iii-cap1","kind":"cap","form":"Form 4","term":"III","no":1,"week":2,"type":"Written","covers":"Section 4","title":"Section 4 test: Word-Processing and Web Page Design","marks":26},
+ {"id":"4iii-cap2","kind":"cap","form":"Form 4","term":"III","no":2,"week":4,"type":"Group project","covers":"Lessons 4.6 and 4.7","title":"Website for a local cause","marks":20},
+ {"id":"4iii-cap3","kind":"cap","form":"Form 4","term":"III","no":3,"week":7,"type":"Written","covers":"Section 5","title":"Section 5 test: Spreadsheets","marks":25},
+ {"id":"4iii-cap4","kind":"cap","form":"Form 4","term":"III","no":4,"week":10,"type":"Group project","covers":"Section 5","title":"School fair workbook","marks":20},
+ {"id":"5i-cap1","kind":"cap","form":"Form 5","term":"I","no":1,"week":3,"type":"Written","covers":"Section 6","title":"Section 6 test: Database Management","marks":25},
+ {"id":"5i-cap2","kind":"cap","form":"Form 5","term":"I","no":2,"week":5,"type":"Group project","covers":"Section 6","title":"Sports club database","marks":20},
+ {"id":"5i-cap3","kind":"cap","form":"Form 5","term":"I","no":3,"week":9,"type":"Written","covers":"Section 7","title":"Section 7 test: Problem-Solving and Program Design","marks":25},
+ {"id":"5i-cap4","kind":"cap","form":"Form 5","term":"I","no":4,"week":12,"type":"Group project","covers":"Section 7","title":"Algorithm design and dry run","marks":20},
+ {"id":"5ii-cap1","kind":"cap","form":"Form 5","term":"II","no":1,"week":3,"type":"Written","covers":"Lessons 8.3 and 8.4","title":"Programming test: decisions and loops","marks":20},
+ {"id":"5ii-cap2","kind":"cap","form":"Form 5","term":"II","no":2,"week":5,"type":"Written","covers":"Lesson 8.5","title":"Debugging and test plan","marks":20},
+ {"id":"5ii-cap3","kind":"cap","form":"Form 5","term":"II","no":3,"week":6,"type":"Group project","covers":"Section 8","title":"School cafeteria program","marks":20},
+ {"id":"5ii-cap4","kind":"cap","form":"Form 5","term":"II","no":4,"week":7,"type":"Written","covers":"Section 8","title":"Section 8 test: Program Implementation","marks":27},
+ {"id":"4i-exam","kind":"exam","form":"Form 4","term":"I","no":0,"week":13,"type":"Written","covers":"Section 1 and Lesson 2.1","title":"End-of-term examination","marks":60},
+ {"id":"4ii-exam","kind":"exam","form":"Form 4","term":"II","no":0,"week":12,"type":"Written","covers":"Lessons 2.2 to 4.6","title":"End-of-term examination","marks":60},
+ {"id":"4iii-exam","kind":"exam","form":"Form 4","term":"III","no":0,"week":12,"type":"Written","covers":"Sections 1 to 6 (to Lesson 6.3)","title":"End-of-year examination","marks":60},
+ {"id":"5i-exam","kind":"exam","form":"Form 5","term":"I","no":0,"week":13,"type":"Written","covers":"Lessons 6.4 to 8.3 (decisions, part 1)","title":"End-of-term examination","marks":60},
+ {"id":"5ii-exam","kind":"exam","form":"Form 5","term":"II","no":0,"week":8,"type":"Written","covers":"All eight sections","title":"Mock examination","marks":180}
+];

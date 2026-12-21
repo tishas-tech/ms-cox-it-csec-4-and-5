@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Student portal</title>
-<meta name="claude:search" content="Student portal for CSEC Information Technology. Students log in, submit a practical task for each section, see marks and feedback, and follow a progress bar. The teacher has a marking queue, student progress and account tools. Also known as an assignment submission page or gradebook.">
+<meta name="claude:search" content="Student portal for CSEC Information Technology. Students log in, submit a practical task for each section, see marks and feedback, and follow a progress bar. The teacher has CAP posting and marking, a cap sheet, an assessment bank, student progress and account tools. Also known as an assignment submission page or gradebook.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Caslon+Text&display=swap">
 <style>
@@ -22,12 +22,13 @@ input,textarea,select{font:16px/1.4 Inter,sans-serif;width:100%;min-height:46px;
 .box{background:var(--soft);border-radius:8px;padding:16px;margin:14px 0}.box p:last-child{margin:0}.pre{white-space:pre-wrap;overflow-wrap:anywhere}.ex{max-height:340px;overflow:auto;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 36px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--teal)}.chip,td:last-child:not(:has(button)){white-space:nowrap}#ck td{white-space:normal!important;vertical-align:top}td input{width:84px}
 .tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin:18px 0}.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--mute)}.tabs [aria-selected=true]{color:var(--teal);border-color:var(--red)}
+.tk.nopic{grid-template-columns:minmax(0,1fr) auto}.cm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,2.4fr);gap:10px 24px;padding:18px 0;border-bottom:1px solid var(--line)}.cm small,.cs small{display:block;color:var(--mute);font-size:14px;font-weight:400}.cm label{margin:6px 0;font-weight:400}.cm input[type=number]{width:92px}.cm .ab{display:flex;gap:8px;align-items:center}.cm .ab input{width:22px;min-height:22px}.cm textarea{min-height:76px}.cm .row{margin:8px 0}.stick{position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line)}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,200px));gap:0 16px;margin-bottom:16px}summary{cursor:pointer;min-height:32px;font-weight:600}.cs td{vertical-align:top}
 #msg{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:560px;background:#14161a;color:#fff;border:1px solid #fff;border-radius:6px;padding:12px 16px;z-index:9}[hidden]{display:none!important}
-@media(max-width:640px){.tk{grid-template-columns:44px minmax(0,1fr)}.tk .chip{grid-column:2}}
+@media(max-width:640px){.cm{grid-template-columns:1fr}.tk.nopic{grid-template-columns:1fr}.tk.nopic .chip{grid-column:1!important}.tk{grid-template-columns:44px minmax(0,1fr)}.tk .chip{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="w"><b>Student portal</b><a href="index.html">Lessons</a><button id="out" hidden>Log out</button></div></header>
 <main class="w" id="app" tabindex="-1"><p style="margin-top:32px">Loading the portal</p></main>
 <div id="msg" role="status" hidden></div>
-<script src="portal-config.js"></script><script src="lib-supabase.js"></script><script src="pictures.js"></script><script src="portal-tasks.js"></script><script src="portal-checks.js"></script><script src="portal-api.js"></script><script src="portal.js"></script>
+<script src="portal-config.js"></script><script src="lib-supabase.js"></script><script src="pictures.js"></script><script src="portal-tasks.js"></script><script src="portal-checks.js"></script><script src="bank-ui.js"></script><script src="caps-ui.js"></script><script src="portal-api.js"></script><script src="portal.js"></script>
 </body></html>

@@ -201,6 +201,38 @@
       H("Part B", 2), ...t.parts.map((p, i) => P([run(`(${"abcdefgh"[i]}) [${p[1]}] `, { bold: true }), run(p[2])]))
     ]);
   }
+  function notesDoc(l, D) {
+    const K = kit(D), { P, H, B, table, run } = K, n = g.CORE.notes(l);
+    const code = t => t.split("\n").map((x, i, a) => new D.Paragraph({ keepNext: i < a.length - 1, spacing: { after: 0 }, indent: { left: 300 }, children: [run(x || " ", { font: "Courier New", size: 21 })] }));
+    return K.doc(`Notes ${l.id} ${l.t}`, [
+      H(n.title, 0), P("Information Technology student notes. Name: ______________________    Date: ______________"),
+      H("What you will learn"), ...n.out.map(B),
+      ...n.parts.flatMap(p => [H(p.h), ...(p.k === "defs" ? p.d.map(d => P([run(d[0] + ": ", { bold: true }), run(d[1])])) : p.k === "table" ? [table(p.d, p.d[0].map((_, i) => i ? 2 : 1.3))] : p.k === "code" ? code(p.d) : p.k === "steps" ? p.d.map((d, i) => P(`${i + 1}. ${d}`)) : p.d.map(B)), ...(p.note ? [P(p.note, { spacing: { before: 80 } })] : [])]),
+      H("Remember"), ...n.key.map(B), H("Test yourself"), ...n.check.map((q, i) => P(`${i + 1}. ${q}`)), H("Homework"), P(n.hw)
+    ]);
+  }
+  // Question paper (key false) or mark scheme (key true) for a CAP, exam or pop quiz
+  function paperDoc(it, D, key) {
+    const K = kit(D), { P, H, table, run } = K, m = n => `(${n} mark${n > 1 ? "s" : ""})`, name = it.kind === "exam" ? it.title : it.kind === "pop" ? `Pop quiz: Lesson ${it.lesson} ${it.title}` : `CAP ${it.no}: ${it.title}`;
+    const out = [H(name + (key ? " (mark scheme)" : ""), 0), P(`Information Technology${it.form ? `, ${it.form} Term ${it.term}` : ""}. ${it.type}. Total: ${it.marks} marks.${it.time ? " Time: " + it.time + "." : ""}`)];
+    if (key) out.push(P([run("Teacher only.", { bold: true })])); else out.push(P(it.project ? "Group members: ____________________________________________    Class: ____________" : "Name: ______________________________    Class: ____________    Date: ____________"));
+    if (it.project) { const j = it.project;
+      if (!key) out.push(H("The task"), P(j.brief), H("What to do"), ...j.steps.map((x, i) => P(`${i + 1}. ${x}`)), H("What to hand in"), P(j.hand + "."), H("Who did what"), table([["Name", "Job", "What I did"], ...Array(4).fill([" ", " ", " "])], [2, 1.5, 3]));
+      out.push(H("How it is marked"), table([["What to look for", "Marks", "Awarded"], ...j.rubric.map(r => [r[0], r[1], " "]), ["Total", it.marks, " "]], [5, 1, 1]));
+      if (key && j.note) out.push(H("Notes for marking"), P(j.note));
+      return K.doc(name, out); }
+    let first = true;
+    it.parts.forEach((p, pi) => { const h = it.kind === "exam" && pi && it.marks > 100 ? { pageBreakBefore: true } : {};
+      out.push(new D.Paragraph({ ...h, heading: D.HeadingLevel.HEADING_1, keepNext: true, children: [run(`${p.h}${p.mc || it.kind === "exam" ? ` (${(p.mc ? p.mc.length : 0) + (p.q || []).reduce((a, q) => a + q[1], 0)} marks)` : ""}`)] }));
+      if (p.note && !(key && it.kind === "pop")) out.push(P(p.note));
+      if (p.code) out.push(...p.code.split("\n").map(x => new D.Paragraph({ spacing: { after: 0 }, indent: { left: 300 }, children: [run(x || " ", { font: "Courier New", size: 20 })] })), P(" "));
+      if (p.mc) key ? out.push(table([["No.", "Answer", ""], ...p.mc.map((q, i) => [i + 1, "ABCD"[q[2]], q[1][q[2]]])], [0.6, 0.8, 5])) : out.push(...p.mc.flatMap((q, i) => mcq(K, q, i + 1)));
+      (p.q || []).forEach((q, i) => { const L = it.kind === "pop" ? `${i + 1}.` : `(${"abcdefgh"[i]})`;
+        if (key) out.push(P([run(`${L} [${q[1]}] `, { bold: true }), run(q[2])]));
+        else out.push(P(`${L} ${q[0]}${it.kind === "pop" ? "" : " " + m(q[1])}`, { keepNext: !p.lab, spacing: { before: 100, after: 80 } }), ...(p.lab ? [] : Array.from({ length: it.kind === "pop" ? 1 : Math.min(9, q[1] + 1) }, () => P("_".repeat(84), { spacing: { after: 60 } })))); });
+    });
+    return K.doc(name, out);
+  }
   function schemeDoc(D) {
     const K = kit(D), { P, H, table } = K;
     return K.doc("Scheme of work", [H("CSEC Information Technology scheme of work", 0), P("Based on the syllabus effective for examinations from May-June 2020 (CXC 30/G/SYLL 17). Hours follow the suggested section allocations. Total: 167 hours."),
@@ -223,5 +255,5 @@
     for (const n of Object.keys(z.files)) if (z.files[n].dir) delete z.files[n];
     return z;
   }
-  g.FILES = { plan45Doc, deck, planDoc, testDoc, schemeDoc };
+  g.FILES = { notesDoc, paperDoc, plan45Doc, deck, planDoc, testDoc, schemeDoc };
 })(typeof window !== "undefined" ? window : globalThis);

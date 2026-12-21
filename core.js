@@ -13,6 +13,7 @@
       { kind: "video", title: V.t, data: V.ask, img: "clapper", note: "Play the short video (about 30 seconds, no sound). Pause to let students predict what comes next, then discuss: " + V.ask }
     ];
     l.s_.forEach((x, i) => out.push({ kind: x[1], title: x[0], data: x[2], note: x[3], img: P.s[i] }));
+    out.push({ kind: "list", title: "Write this down", data: g.KEY[l.id], img: "memo", note: "Give students time to copy these three points. The full student notes are in the Notes tab and the Word handout." });
     out.push({ kind: "activity", title: "Your turn: " + l.act[0], data: l.act[1], product: l.act[2], img: "rocket", note: `Support: ${l.sup} Extension: ${l.ext}` });
     for (let i = 0; i < l.q.length; i += 2) {
       const part = l.q.slice(i, i + 2);
@@ -85,5 +86,17 @@ eval: ["(5 minutes) Students answer individually:", ...q.q.map((k, j) => `${j + 
     }
     return { N, E, T };
   }
-  g.CORE = { slides, plan, plan45, flow, fileName, sec, RUBRIC, nice };
+  // Notes for students to take down: every teaching point, without teacher instructions
+  function notes(l) {
+    const f = x => { const [h, t, d] = x;
+      if (t === "terms") return { h, k: "defs", d };
+      if (t === "steps") return { h, k: "steps", d: d.map(s => s[1] ? `${s[0]}: ${s[1]}` : s[0]) };
+      if (t === "table") return { h, k: "table", d };
+      if (t === "code") return { h, k: "code", d };
+      if (t === "chart") return { h, k: "table", d: [[(d.axis || "Item").split(/ by /i)[1] ? nice(d.axis.split(/ by /i)[1]) : "Item", (d.axis || "Value").split(/ by /i)[0]], ...d.labels.map((a, i) => [a, String(d.values[i])])] };
+      if (t === "flow") { const n = flow(d), T = { t: "Oval", io: "Parallelogram", d: "Diamond", p: "Rectangle" }; return { h, k: "table", d: [["Symbol", "What it says"], ...n.N.map(a => [T[a[0]], a[1]])], note: d.kind === "branch" ? "The diamond has two paths: Yes and No. Copy the flowchart from the slide." : d.kind === "seq" ? "The symbols are joined by arrows from left to right." : "The Yes path returns to the diamond, which makes the loop. Copy the flowchart from the slide." }; }
+      return d.some(s => /^\s/.test(s)) ? { h, k: "code", d: d.join("\n") } : { h, k: "list", d }; };
+    return { title: `${l.id} ${l.t}`, out: l.out, parts: l.s_.map(f), key: g.KEY[l.id], check: [l.w[0][0], l.w[1]?.[0]].filter(Boolean), hw: l.hw };
+  }
+  g.CORE = { notes, slides, plan, plan45, flow, fileName, sec, RUBRIC, nice };
 })(typeof window !== "undefined" ? window : globalThis);

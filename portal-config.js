@@ -1,2 +1,2 @@
-// Public settings only. The publishable key is safe to show: the database rules decide what each person can see.
-window.PORTAL = { url: "", key: "", soon: true };
+// Connects the student portal to its database. This key is public by design; the database rules protect the data.
+window.PORTAL = { url: "https://sowitsynuvzxenrucorn.supabase.co", key: "sb_publishable_PKmaJFogRg4C3HW_40TO9w_SoKdMub5" };
