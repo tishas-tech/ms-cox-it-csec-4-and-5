@@ -17,7 +17,7 @@ window.TERMS = [
     SBA1: { topic: "Preparation for Paper 032", obj: ["Complete practical tasks under timed conditions", "Prepare printed or handwritten notes on the issued topics"], content: ["Topics issued by CXC", "Mixed practical tasks: word-processing, spreadsheet, database and programming"], strat: ["Timed practice at the computer", "Individual conferences", "Peer review of notes"], assess: ["Formative: two timed practical tasks marked out of 20. Confirm the current format and dates with the school's CXC notice"], res: ["Computer laboratory", "Student portal", "CXC specimen papers"] }
   };
   const D = d => { const n = d.getUTCDate(), s = n > 3 && n < 21 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"; return [n + s, d.toLocaleString("en-GB", { month: "short", timeZone: "UTC" })]; };
-  g.capRows = T => [...g.CAPS.filter(c => c.form === T.form && c.term === T.term)].map(c => [c.kind === "exam" ? "Final exam" : "CAP " + c.no, c.type, c.title, c.covers, "Week " + c.week, c.marks]);
+  g.capRows = T => [...g.CAPS.filter(c => c.form === T.form && c.term === T.term)].map(c => [c.kind === "exam" ? "Final exam" : "CAP " + c.no, c.fmt ? "Written: " + c.fmt : c.type, c.title, c.covers, "Week " + c.week, c.marks]);
   g.schemeRows = T => T.rows.map((r, i) => {
     let wk = String(i + 1), date = "", out;
     if (T.start) { const a = new Date(T.start + "T00:00Z"); a.setUTCDate(a.getUTCDate() + 7 * i); const b = new Date(a); b.setUTCDate(b.getUTCDate() + 4); const e = new Date(T.end + "T00:00Z"), z = b > e ? e : b, p = D(a), q = D(z); date = p[1] === q[1] ? `${p[0]} - ${q[0]} ${q[1]}` : `${p[0]} ${p[1]} - ${q[0]} ${q[1]}`; }

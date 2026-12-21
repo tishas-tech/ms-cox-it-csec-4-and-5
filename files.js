@@ -211,6 +211,15 @@
       H("Remember"), ...n.key.map(B), H("Test yourself"), ...n.check.map((q, i) => P(`${i + 1}. ${q}`)), H("Homework"), P(n.hw)
     ]);
   }
+  // The school's examination cover page
+  const examName = it => { const y = +g.TERMYEAR?.[it.form + it.term] || ({ "Form 4I": 2026, "Form 4II": 2027, "Form 4III": 2027, "Form 5I": 2027, "Form 5II": 2028 })[it.form + it.term]; return it.term === "I" ? `NATIVITY TERM EXAMINATION ${y}` : `TERM ${it.term} EXAMINATION ${y}`; };
+  function cover(it, D, K) {
+    const { run } = K, C = (t, o = {}, a = 160) => new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { after: a }, children: [run(t, o)] }), I = [`This paper has ${it.parts.length} SECTIONS.`, "Answer ALL questions in all sections on this paper.", "Read ALL instructions before answering questions.", "Ensure that your name and class are inserted on all pages used.", "All answers are to be written in BLACK or BLUE ink ONLY. Pencil may be used for drawings and working ONLY."];
+    return [C("CORPUS CHRISTI COLLEGE OF OCCUPATIONAL EDUCATION & TRAINING", { italics: true, bold: true, size: 24 }), C("Mathematics & Science Department", { italics: true, size: 24 }, 300), C(it.form.toUpperCase(), { bold: true, size: 28 }, 240), C("SUBJECT - Information Technology", { bold: true, size: 26 }, 240), C(examName(it), { bold: true, size: 26 }, 240), C(`Time: ${it.time}`, { bold: true, size: 24 }), C(`Total: ${it.marks} marks`, { size: 24 }, 240), C("Please read the instructions below carefully.", { size: 24 }, 200),
+      new D.Table({ width: { size: 9000, type: D.WidthType.DXA }, alignment: D.AlignmentType.CENTER, columnWidths: [9000], rows: [new D.TableRow({ children: [new D.TableCell({ width: { size: 9000, type: D.WidthType.DXA }, margins: { top: 140, bottom: 100, left: 200, right: 200 }, children: I.map((t, i) => new D.Paragraph({ spacing: { after: 90 }, children: [run(`${i + 1}. ${t}`, { size: 23 })] })) })] })] }),
+      ...["Name", "Class", "Date"].map((t, i) => new D.Paragraph({ spacing: { before: i ? 200 : 700 }, children: [run(`${t}:  ______________________________________________________`, { size: 24 })] })),
+      new D.Paragraph({ spacing: { before: 500 }, alignment: D.AlignmentType.RIGHT, children: [run("Teacher: Ms. Tisha Cox", { size: 22 })] })];
+  }
   // Question paper (key false) or mark scheme (key true) for a CAP, exam or pop quiz
   function paperDoc(it, D, key) {
     const K = kit(D), { P, H, table, run } = K, m = n => `(${n} mark${n > 1 ? "s" : ""})`, name = it.kind === "exam" ? it.title : it.kind === "pop" ? `Pop quiz: Lesson ${it.lesson} ${it.title}` : `CAP ${it.no}: ${it.title}`;
@@ -221,16 +230,24 @@
       out.push(H("How it is marked"), table([["What to look for", "Marks", "Awarded"], ...j.rubric.map(r => [r[0], r[1], " "]), ["Total", it.marks, " "]], [5, 1, 1]));
       if (key && j.note) out.push(H("Notes for marking"), P(j.note));
       return K.doc(name, out); }
-    let first = true;
-    it.parts.forEach((p, pi) => { const h = it.kind === "exam" && pi && it.marks > 100 ? { pageBreakBefore: true } : {};
-      out.push(new D.Paragraph({ ...h, heading: D.HeadingLevel.HEADING_1, keepNext: true, children: [run(`${p.h}${p.mc || it.kind === "exam" ? ` (${(p.mc ? p.mc.length : 0) + (p.q || []).reduce((a, q) => a + q[1], 0)} marks)` : ""}`)] }));
-      if (p.note && !(key && it.kind === "pop")) out.push(P(p.note));
-      if (p.code) out.push(...p.code.split("\n").map(x => new D.Paragraph({ spacing: { after: 0 }, indent: { left: 300 }, children: [run(x || " ", { font: "Courier New", size: 20 })] })), P(" "));
+    if (it.kind === "exam" && !key) out.splice(0, out.length, ...cover(it, D, K));
+    if (it.kind === "exam" && key) out.splice(1, 0, P(`${it.form}, ${examName(it)}`));
+    it.parts.forEach((p, pi) => { const h = it.kind === "exam" && ((!pi && !key) || (pi && it.marks > 100)) ? { pageBreakBefore: true } : {};
+      out.push(new D.Paragraph({ ...h, heading: D.HeadingLevel.HEADING_1, keepNext: true, children: [run(`${p.h}${it.kind === "pop" ? "" : ` (${(p.mc?.length || 0) + (p.tf?.length || 0) + (p.fill?.key.length || 0) + (p.grid?.key.length || 0) + [...(p.q || []), ...(p.draw || [])].reduce((a, q) => a + q[1], 0)} marks)`}`)] }));
+      if (p.note && !(key && it.kind === "pop")) out.push(P(p.note, { keepNext: true }));
+      if (p.code) out.push(...p.code.split("\n").map(x => new D.Paragraph({ keepNext: true, spacing: { after: 0 }, indent: { left: 300 }, children: [run(x || " ", { font: "Courier New", size: 20 })] })), P(" "));
       if (p.mc) key ? out.push(table([["No.", "Answer", ""], ...p.mc.map((q, i) => [i + 1, "ABCD"[q[2]], q[1][q[2]]])], [0.6, 0.8, 5])) : out.push(...p.mc.flatMap((q, i) => mcq(K, q, i + 1)));
+      if (p.data) out.push(table([p.data.head.map(x => x || " "), ...p.data.rows.map(r => r.map(x => x || " "))], p.data.head.map((x, i) => x ? 2 : 0.6)), P(" "));
+      if (p.grid) { let n = 0; const RR = p.grid.rows.map(r => r.map(x => x !== "" ? x : key ? p.grid.key[n++][0] : " ")); out.push(table([p.grid.head, ...RR], p.grid.head.map(() => 1))); if (key) out.push(P(`1 mark for each answer: ${p.grid.key.map(k => k[0]).join("; ")}`, { spacing: { before: 80 } })); }
+      if (p.tf) key ? out.push(table([["No.", "Answer", "Correct statement"], ...p.tf.map((q, i) => [i + 1, q[1] ? "True" : "False", q[2] || " "])], [0.6, 0.8, 5])) : out.push(table([["No.", "Statement", "True or False"], ...p.tf.map((q, i) => [i + 1, q[0], " "])], [0.6, 5, 1.4]));
+      if (p.fill) { const cd = p.fill.code.split("\n").map(x => new D.Paragraph({ keepNext: true, spacing: { after: 0 }, indent: { left: 300 }, children: [run(x.replace(/\((\d)\)/g, "__($1)__") || " ", { font: "Courier New", size: 21 })] }));
+        if (key) out.push(...p.fill.key.map((k, i) => P(`(${i + 1}) ${k.join(" or ")}`))); else out.push(...cd, P(" "), ...p.fill.key.map((_, i) => P(`(${i + 1})  ______________________________`, { spacing: { after: 90 } }))); }
+      (p.draw || []).forEach((q, i) => { const L = `(${"abcdefgh"[i]})`; if (key) out.push(P([run(`${L} [${q[1]}] `, { bold: true }), run(q[2])])); else out.push(P(`${L} ${q[0]} ${m(q[1])}`, { keepNext: true }), new D.Table({ width: { size: 9972, type: D.WidthType.DXA }, columnWidths: [9972], rows: [new D.TableRow({ cantSplit: true, height: { value: 4600, rule: D.HeightRule.EXACT }, children: [new D.TableCell({ width: { size: 9972, type: D.WidthType.DXA }, children: [P(" ")] })] })] }), P(" ")); });
       (p.q || []).forEach((q, i) => { const L = it.kind === "pop" ? `${i + 1}.` : `(${"abcdefgh"[i]})`;
         if (key) out.push(P([run(`${L} [${q[1]}] `, { bold: true }), run(q[2])]));
         else out.push(P(`${L} ${q[0]}${it.kind === "pop" ? "" : " " + m(q[1])}`, { keepNext: !p.lab, spacing: { before: 100, after: 80 } }), ...(p.lab ? [] : Array.from({ length: it.kind === "pop" ? 1 : Math.min(9, q[1] + 1) }, () => P("_".repeat(84), { spacing: { after: 60 } })))); });
     });
+    if (!key && it.kind !== "pop") out.push(new D.Paragraph({ alignment: D.AlignmentType.CENTER, spacing: { before: 300 }, children: [run("END OF TEST", { bold: true })] }), new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [run("If you finish before time is called, check your work.")] }));
     return K.doc(name, out);
   }
   function schemeDoc(D) {
