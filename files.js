@@ -211,6 +211,12 @@
       H("Remember"), ...n.key.map(B), H("Test yourself"), ...n.check.map((q, i) => P(`${i + 1}. ${q}`)), H("Homework"), P(n.hw)
     ]);
   }
+  function codeDoc(p, D, R) {
+    const K = kit(D), { P, H, table, run } = K, mono = { font: "Courier New", size: 20 };
+    return K.doc(p.title, [H(`Pascal: ${p.title}`, 0), P([run("Purpose: ", { bold: true }), run(p.purpose)]), P([run("It teaches: ", { bold: true }), run(p.uses + ".")]), P([run("Level: ", { bold: true }), run(p.level)]), H("The program"),
+      ...p.lines.map((l, i) => new D.Paragraph({ spacing: { after: 0 }, keepNext: i < p.lines.length - 1, children: [run(String(i + 1).padStart(2) + "  " + l[0], mono)] })), H("Explanation of each line"), table([["Line", "Code", "What it does"], ...p.lines.map((l, i) => [i + 1, l[0].trim(), l[1]])], [0.5, 3, 4]),
+      H("Trace table"), ...(p.input.length ? [P(`Input used: ${p.input.join(", ")}`)] : []), table([["Step", "Line", ...R.vars, ...(R.rows.some(r => r.cond) ? ["Condition"] : []), "Output"], ...R.rows.map((r, i) => [i + 1, r.line, ...R.vars.map(v => r.vars[v] || "-"), ...(R.rows.some(x => x.cond) ? [r.cond || " "] : []), r.out || " "])], [0.6, 0.6, ...R.vars.map(() => 1), ...(R.rows.some(r => r.cond) ? [1.2] : []), 2]), H("Output"), ...R.out.trimEnd().split("\n").map(x => new D.Paragraph({ spacing: { after: 0 }, children: [run(x || " ", mono)] }))]);
+  }
   // The school's examination cover page
   const examName = it => { const y = +g.TERMYEAR?.[it.form + it.term] || ({ "Form 4I": 2026, "Form 4II": 2027, "Form 4III": 2027, "Form 5I": 2027, "Form 5II": 2028 })[it.form + it.term]; return it.term === "I" ? `NATIVITY TERM EXAMINATION ${y}` : `TERM ${it.term} EXAMINATION ${y}`; };
   function cover(it, D, K) {
@@ -221,8 +227,9 @@
       new D.Paragraph({ spacing: { before: 500 }, alignment: D.AlignmentType.RIGHT, children: [run("Teacher: Ms. Tisha Cox", { size: 22 })] })];
   }
   // Question paper (key false) or mark scheme (key true) for a CAP, exam or pop quiz
-  function paperDoc(it, D, key) {
-    const K = kit(D), { P, H, table, run } = K, m = n => `(${n} mark${n > 1 ? "s" : ""})`, name = it.kind === "exam" ? it.title : it.kind === "pop" ? `Pop quiz: Lesson ${it.lesson} ${it.title}` : `CAP ${it.no}: ${it.title}`;
+  function paperDoc(it0, D, key) {
+    const it = it0.custom && it0.kind === "pop" ? { ...it0, kind: "quiz" } : it0;
+    const K = kit(D), { P, H, table, run } = K, m = n => `(${n} mark${n > 1 ? "s" : ""})`, name = it.kind === "exam" ? it.title : it.kind === "pop" ? `Pop quiz: Lesson ${it.lesson} ${it.title}` : it.kind === "quiz" ? `Quiz: ${it.title}` : `CAP ${it.no}: ${it.title}`;
     const out = [H(name + (key ? " (mark scheme)" : ""), 0), P(`Information Technology${it.form ? `, ${it.form} Term ${it.term}` : ""}. ${it.type}. Total: ${it.marks} marks.${it.time ? " Time: " + it.time + "." : ""}`)];
     if (key) out.push(P([run("Teacher only.", { bold: true })])); else out.push(P(it.project ? "Group members: ____________________________________________    Class: ____________" : "Name: ______________________________    Class: ____________    Date: ____________"));
     if (it.project) { const j = it.project;
@@ -272,5 +279,5 @@
     for (const n of Object.keys(z.files)) if (z.files[n].dir) delete z.files[n];
     return z;
   }
-  g.FILES = { notesDoc, paperDoc, plan45Doc, deck, planDoc, testDoc, schemeDoc };
+  g.FILES = { codeDoc, notesDoc, paperDoc, plan45Doc, deck, planDoc, testDoc, schemeDoc };
 })(typeof window !== "undefined" ? window : globalThis);

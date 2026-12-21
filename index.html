@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 h1,h2,h3{font-family:"Libre Caslon Text",Cambria,Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin:40px 0 14px}h3{font-size:20px;margin:24px 0 8px}
 p{margin:0 0 12px;max-width:70ch}a{color:var(--teal)}.w{max-width:1240px;margin:auto;padding:0 20px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}.old summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:600}
 button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--teal);border-radius:6px;background:none;color:var(--teal);cursor:pointer}
 .pri{background:#0b5d63;color:#fff;border-color:#0b5d63}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--teal)}
@@ -24,7 +25,7 @@ button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border
 header{background:var(--fill);color:#fff}header .w{display:flex;gap:4px 22px;align-items:center;flex-wrap:wrap;padding-block:6px}
 header a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}header a:hover{text-decoration:underline}header .home{font:400 20px "Libre Caslon Text",serif;margin-right:auto}
 </style>
-<header><nav class="w" aria-label="Main"><a class="home" href="#home">Ms. Cox IT CSEC 4 and 5</a><a href="#home">Lessons</a><a href="#scheme">Scheme of work</a><a href="#sba">Exam format</a><a href="portal.html">Student login</a><a href="portal.html#teacher">Teacher login</a></nav></header>
+<header><nav class="w" aria-label="Main"><a class="home" href="#home">Ms. Cox IT CSEC 4 and 5</a><a href="#home">Lessons</a><a href="#code">Pascal programs</a><a href="#scheme">Scheme of work</a><a href="#sba">Exam format</a><a href="portal.html">Student login</a><a href="portal.html#teacher">Teacher login</a></nav></header>
 
 <style>
 .hero{background:var(--fill);color:#fff;padding:28px 0 40px}.hero p{font-size:18px;margin:14px 0 24px}
@@ -76,7 +77,7 @@ header a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;ali
 <main id="view" class="w" tabindex="-1" hidden></main>
 <div id="msg" role="status" hidden></div>
 <footer><div class="w"><p>Designed and created by Ms. Tisha Cox. Based on the CSEC Information Technology syllabus effective from May-June 2020 (CXC 30/G/SYLL 17). An independent teaching resource, not produced or endorsed by CXC. Names, businesses and data in examples are invented. Pictures: Microsoft Fluent Emoji (MIT licence). Videos made for this site.</p></div></footer>
-<script src="s1.js?v=5"></script><script src="s2-3.js?v=5"></script><script src="s4-5.js?v=5"></script><script src="s6-8.js?v=5"></script><script src="starters.js?v=5"></script><script src="extras.js?v=5"></script><script src="pictures.js?v=5"></script><script src="media.js?v=5"></script><script src="plans45.js?v=5"></script><script src="caps.js?v=5"></script><script src="notes.js?v=5"></script><script src="scheme.js?v=5"></script><script src="plan-template.js?v=5"></script><script src="core.js?v=5"></script><script src="files.js?v=5"></script>
+<script src="s1.js?v=8"></script><script src="s2-3.js?v=8"></script><script src="s4-5.js?v=8"></script><script src="s6-8.js?v=8"></script><script src="starters.js?v=8"></script><script src="extras.js?v=8"></script><script src="pictures.js?v=8"></script><script src="media.js?v=8"></script><script src="plans45.js?v=8"></script><script src="caps.js?v=8"></script><script src="notes.js?v=8"></script><script src="pascal.js?v=8"></script><script src="programs.js?v=8"></script><script src="code-ui.js?v=8"></script><script src="scheme.js?v=8"></script><script src="plan-template.js?v=8"></script><script src="core.js?v=8"></script><script src="files.js?v=8"></script>
 <script>
 {
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -122,7 +123,7 @@ function slide(d,l){const D=d.data,k=COL[l.s],v=`style="--c:#${k.main};--d:#${k.
 let mt;const say=t=>{$("msg").textContent=t;$("msg").hidden=false;clearTimeout(mt);mt=setTimeout(()=>$("msg").hidden=true,6000)};
 const lib={},load=u=>lib[u]??=new Promise((r,j)=>{const s=document.createElement("script");s.src=u;s.onload=r;s.onerror=()=>{delete lib[u];j(Error("load"))};document.head.append(s)});
 const DOCX="lib-docx.js",PPT="lib-pptxgen.js",ZIP="lib-jszip.js";
-const paths={ppt:l=>["powerpoints",CORE.fileName(l)+".pptx"],plan:l=>["lesson-plans",CORE.fileName(l)+" plan.docx"],notes:l=>["student-notes",CORE.fileName(l)+" notes.docx"],topic:l=>["full-topic-plans",CORE.fileName(l)+" topic plan.docx"],scheme:()=>["","Scheme of work Forms 4 and 5.docx"]};
+const paths={ppt:l=>["powerpoints",CORE.fileName(l)+".pptx"],plan:l=>["lesson-plans",CORE.fileName(l)+" plan.docx"],code:n=>["pascal",`Pascal ${n} ${PROGRAMS[n-1].title}.docx`],notes:l=>["student-notes",CORE.fileName(l)+" notes.docx"],topic:l=>["full-topic-plans",CORE.fileName(l)+" topic plan.docx"],scheme:()=>["","Scheme of work Forms 4 and 5.docx"]};
 const b64=async u=>{if(u.startsWith("img/")){const n=u.slice(4,-4);const i=new Image();i.src=PIC[n];await i.decode();const c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(i,0,0,256,256);return c.toDataURL("image/png").split(",")[1]}if(u.endsWith(".jpg"))return COVERS[u.replace("video-","").slice(0,-4)];const r=await fetch(u);if(!r.ok)throw Error(u);const B=await r.blob();return new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.onerror=no;f.readAsDataURL(B)})};
 async function get(kind,arg,btn){const[dir,name]=paths[kind](arg);
  const t=btn.textContent;btn.disabled=true;btn.textContent="Preparing file";
@@ -130,7 +131,7 @@ async function get(kind,arg,btn){const[dir,name]=paths[kind](arg);
   if(kind==="ppt"){await load(PPT);await load(ZIP);blob=await(await FILES.deck(arg,PptxGenJS,JSZip,b64)).generateAsync({type:"blob",compression:"DEFLATE",mimeType:"application/vnd.openxmlformats-officedocument.presentationml.presentation"})}
   else if(kind==="plan"){await load(ZIP);blob=await(await FILES.plan45Doc(arg,JSZip)).generateAsync({type:"blob",compression:"DEFLATE",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
   else if(kind==="scheme"){await load("scheme-docx.js");blob=new Blob([Uint8Array.from(atob(SCHEME_DOCX),c=>c.charCodeAt(0))],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
-  else{await load(DOCX);blob=await docx.Packer.toBlob(kind==="topic"?FILES.planDoc(arg,docx):FILES.notesDoc(arg,docx))}
+  else{await load(DOCX);blob=await docx.Packer.toBlob(kind==="topic"?FILES.planDoc(arg,docx):kind==="code"?FILES.codeDoc(PROGRAMS[arg-1],docx,PASCAL.run(PROGRAMS[arg-1].lines.map(x=>x[0]).join("\n"),PROGRAMS[arg-1].input)):FILES.notesDoc(arg,docx))}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);say(name+" is ready.")
  }catch(x){console.error(x);say("The file was not saved. Check your connection and try again.")}finally{btn.disabled=false;btn.textContent=t}}
 
@@ -174,8 +175,8 @@ const pages={
  sba:()=>`<h1 style="margin-top:32px">Exam format</h1><h2>How the grade is made up</h2>${tbl([["Paper","Time","Content","Weight"],...EXAM])}<h2>What is changing</h2><p>CXC is replacing the SBA with Paper 032 for CSEC Information Technology.</p>${tbl([["Exam year","What students take"],["2027","The SBA or Paper 032. The school chooses for all its candidates."],["2028 onward","Paper 032 only. There is no SBA."]],"")}<h3>About Paper 032</h3><ul><li>It is an online examination of practical skills.</li><li>CXC issues the topics about one month before.</li><li>Students may bring notes that are handwritten or already printed.</li><li>CXC is giving schools more details during 2026-2027. Confirm the format with your examinations coordinator.</li></ul><p><a href="https://www.cxc.org/wp-content/uploads/2018/11/Understanding-the-Reformed-SBA-Framework-FAQs.pdf">Read CXC's guide to the change</a></p><h2>SBA project for 2027 candidates: 50 marks</h2><p>For schools that chose the SBA for 2027.</p>${tbl([["Component","Marks","What is expected","Lessons"],...SBA])}<ul><li>Monitor the work in class and keep a record.</li><li>Students must declare any use of AI. CXC does not allow AI-generated code in the Information Technology SBA.</li><li>The syllabus gives 30 April as the submission date. Confirm it with this year's CXC notice.</li></ul>`};
 function route(){const h=location.hash.slice(1)||"home",m=h.match(/^l(\d)-(\d+)(-notes|-plan|-activity|-assessment)?$/),l=m&&LESSONS.find(x=>x.id===m[1]+"."+m[2]);
  document.body.style.overflow="";
- const home=!l&&!pages[h];$("home").hidden=!home;V.hidden=home;
- if(l)lesson(l,m[3]||"");else if(pages[h]){V.innerHTML=pages[h]();}else{V.innerHTML="";list()}
+ const cm=h.match(/^code(?:-(\d+))?$/),home=!l&&!pages[h]&&!cm;$("home").hidden=!home;V.hidden=home;
+ if(cm){if(cm[1]&&PROGRAMS[cm[1]-1])CODEUI.page(V,+cm[1],{say,get:(n,b)=>get("code",n,b)});else V.innerHTML=CODEUI.list()}else if(l)lesson(l,m[3]||"");else if(pages[h]){V.innerHTML=pages[h]();}else{V.innerHTML="";list()}
  const s=h.startsWith("section-")&&$(h);if(s)s.scrollIntoView();else scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 }
