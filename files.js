@@ -24,40 +24,53 @@
 
   // asset(path) returns base64 text for a file in the site folder
   async function deck(l, Pptx, JSZip, asset) {
-    const C0 = g.CORE, p = new Pptx(), C = p.SchemeColor, THEME = theme(g.COL[l.s]), S = C0.slides(l);
-    p.layout = "LAYOUT_WIDE"; p.theme = { headFontFace: "Arial", bodyFontFace: "Calibri" };
+    const C0 = g.CORE, p = new Pptx(), C = p.SchemeColor, THEME = theme({ deep: "0B4A50", main: "0B5D63", pop: "E0A53A", soft: "E6F0F0" }), FUN = g.COL[l.s], S = C0.slides(l);
+    p.layout = "LAYOUT_WIDE"; p.theme = { headFontFace: "Cambria", bodyFontFace: "Calibri" };
     p.title = `Lesson ${l.id} ${l.t}`; p.author = "CSEC IT teaching site"; p.subject = "CSEC Information Technology";
-    const pic = {}, want = new Set(["tick", "talk", "book", "think"]);
+    const pic = {}, want = new Set(["tick", "talk", "book", "think", "hourglass", "calendar"]);
     S.forEach(d => { want.add(d.img); (d.pics || []).forEach(n => want.add(n)); d.icons = d.kind === "terms" || d.kind === "steps" ? (u => d.data.map(t => g.iconFor(t[0] + " ", u) ))(new Set([d.img])) : []; d.icons.forEach(n => want.add(n)); });
     for (const n of want) pic[n] = "image/png;base64," + await asset(`img/${n}.png`);
     const vid = "video-" + l.id.replace(".", "-"), clip = "video/mp4;base64," + await asset(vid + ".mp4"), cover = "image/jpeg;base64," + await asset(vid + ".jpg");
     const num = c => ({ x: 12.2, y: 6.98, w: 0.7, h: 0.3, fontSize: 11, color: c, align: "right" });
     const title = (y, h, fs, color, w) => ({ placeholder: { options: { name: "title", type: "title", x: 0.7, y, w, h, fontSize: fs, bold: true, color, valign: "middle", align: "left", margin: 0 }, text: "" } });
-    const foot = c => ({ text: { text: `CSEC IT  |  Lesson ${l.id}`, options: { x: 0.7, y: 6.98, w: 6, h: 0.3, fontSize: 11, color: c, margin: 0 } } });
+    const foot = c => ({ text: { text: `CSEC Information Technology  ·  Lesson ${l.id}  ·  Ms. Tisha Cox`, options: { x: 0.7, y: 6.98, w: 8, h: 0.3, fontSize: 11, color: c, margin: 0 } } });
+    const rect = (x, y, w, h, c) => ({ rect: { x, y, w, h, fill: { color: c }, line: { color: c, width: 0 } } });
     const orb = (x, y, d, c) => ({ text: { text: " ", options: { shape: "ellipse", x, y, w: d, h: d, fill: { color: c }, line: { color: c, width: 0.5 } } } });
-    p.defineSlideMaster({ title: "OPENING", background: { color: C.text2 }, objects: [orb(7.2, 0.35, 6.8, C.accent1),
-      { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 2.05, w: 6.3, h: 2.6, fontSize: 40, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 }, text: "" } },
-      { placeholder: { options: { name: "body", type: "body", x: 0.7, y: 5.0, w: 6, h: 1.2, fontSize: 20, color: C.background2, valign: "top", align: "left", margin: 0 }, text: "" } }] });
-    p.defineSlideMaster({ title: "CONTENT", background: { color: C.background1 }, slideNumber: num(C.accent6), objects: [orb(11.2, -0.85, 2.9, C.background2), title(0.42, 0.9, 32, C.accent1, 10.3), foot(C.accent6)] });
-    p.defineSlideMaster({ title: "BOLD", background: { color: C.text2 }, slideNumber: num(C.background2), objects: [orb(11.2, -0.85, 2.9, C.accent1), title(0.42, 0.9, 32, C.background1, 10.3), foot(C.background2)] });
+    p.defineSlideMaster({ title: "OPENING", background: { color: C.text2 }, objects: [rect(0, 0, 0.28, 7.5, C.accent4), rect(0.7, 1.75, 1.3, 0.07, C.accent4),
+      { text: { text: "CSEC INFORMATION TECHNOLOGY", options: { x: 0.7, y: 1.2, w: 6.5, h: 0.45, fontSize: 14, bold: true, charSpacing: 3, color: C.accent4, margin: 0 } } },
+      { text: { text: "Ms. Tisha Cox  ·  Forms 4 and 5", options: { x: 0.7, y: 6.6, w: 6.5, h: 0.4, fontSize: 14, color: C.background2, margin: 0 } } },
+      { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 2.05, w: 6.6, h: 2.6, fontSize: 40, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 }, text: "" } },
+      { placeholder: { options: { name: "body", type: "body", x: 0.7, y: 4.85, w: 6.4, h: 1.2, fontSize: 20, color: C.background2, valign: "top", align: "left", margin: 0 }, text: "" } }] });
+    p.defineSlideMaster({ title: "CONTENT", background: { color: "FFFFFF" }, slideNumber: num(C.accent6), objects: [rect(0, 0, 13.333, 1.15, C.text2), rect(0, 1.15, 13.333, 0.06, C.accent4), rect(0.7, 6.9, 11.93, 0.015, "D3DCDC"),
+      { text: { text: " ", options: { shape: "ellipse", x: 12.0, y: 0.14, w: 0.87, h: 0.87, fill: { color: "FFFFFF" }, line: { color: "FFFFFF", width: 0 } } } },
+      title(0.12, 0.92, 28, C.background1, 10.9), foot(C.accent6)] });
+    p.defineSlideMaster({ title: "BOLD", background: { color: FUN.deep }, slideNumber: num("FFFFFF"), objects: [orb(11.2, -0.85, 2.9, FUN.main), orb(-1.25, 6.75, 1.6, FUN.pop), title(0.42, 0.9, 32, "FFFFFF", 10.3), foot("FFFFFF")] });
     const X = 0.7, W = 11.93, Y = 1.6, H = 5.15;
     S.forEach((d, si) => {
       const k = d.kind, D = d.data, bold = ["starter", "video", "quiz"].includes(k), used = {};
-      const s = p.addSlide({ masterName: k === "title" ? "OPENING" : bold ? "BOLD" : "CONTENT" });
+      const s = p.addSlide({ masterName: k === "title" || k === "divider" ? "OPENING" : bold ? "BOLD" : "CONTENT" });
       s.addNotes(d.note || "");
       const nm = (a, what) => a ? { objectName: `a${a[0]}.${a[1]} ${what} ${used[what] = (used[what] || 0) + 1}` } : {};
       const tx = (t, o, a) => s.addText(t, { isTextBox: true, margin: 0, color: C.text1, valign: "top", ...o, ...nm(a, "Text") });
       const box = (x, y, w, h, fill, a) => s.addShape("roundRect", { x, y, w, h, rectRadius: 0.12, fill: { color: fill }, line: { color: fill, width: 0.5 }, ...nm(a, "Card") });
       const im = (n, x, y, z, a, rot) => s.addImage({ data: pic[n], x, y, w: z, h: z, altText: "Picture: " + n, ...(rot ? { rotate: rot } : {}), ...nm(a, "Picture") });
+      if (k === "divider") {
+        s.addText(d.title, { placeholder: "title" });
+        s.addText(D, { placeholder: "body" });
+        tx("Lesson " + l.id, { x: 0.7, y: 0.55, w: 4, h: 0.6, fontSize: 22, bold: true, color: C.background1 });
+        box(8.3, 1.45, 4.3, 4.3, C.background1, [0, "zoom"]); im(d.img, 8.3 + 0.65, 1.45 + 0.65, 3.0, [0, "zoom"]);
+        return;
+      }
       if (k === "title") {
         s.addText(d.title, { placeholder: "title" });
         s.addText(`Section ${l.s}: ${C0.sec(l.s).name}`, { placeholder: "body" });
-        tx(l.id, { x: 0.7, y: 0.7, w: 4, h: 1.1, fontSize: 60, bold: true, color: C.accent4 });
-        [[9.2, 0.6, 3.2], [7.9, 4.1, 2.35], [10.55, 4.1, 2.35]].forEach((q, i) => { box(q[0], q[1], q[2], q[2], C.background1, [0, "zoom"]); im(d.pics[i], q[0] + q[2] * 0.15, q[1] + q[2] * 0.15, q[2] * 0.7, [0, "zoom"]); });
+        tx("Lesson " + l.id, { x: 0.7, y: 0.55, w: 4, h: 0.6, fontSize: 22, bold: true, color: C.background1 });
+        box(8.3, 1.45, 4.3, 4.3, C.background1, [0, "zoom"]); im(d.pics[0], 8.3 + 0.65, 1.45 + 0.65, 3.0, [0, "zoom"]);
         return;
       }
       s.addText(d.title, { placeholder: "title" });
-      im(d.img, 11.75, 0.2, 1.2, [0, "zoom"]);
+      if (bold) im(d.img, 11.75, 0.2, 1.2, [0, "zoom"]); else im(d.img, 12.135, 0.275, 0.6, [0, "zoom"]);
+      if (d.mins) s.addText(`${d.mins} min`, { shape: "roundRect", rectRadius: 0.2, x: bold ? 10.1 : 10.6, y: bold ? 0.62 : 0.36, w: 1.2, h: 0.44, fill: { color: bold ? "FFFFFF" : C.accent4 }, line: { color: bold ? "FFFFFF" : C.accent4, width: 0 }, color: C.text1, bold: true, fontSize: 15, align: "center", valign: "middle", margin: 0, objectName: "Time" });
       if (k === "outcomes" || k === "list" || k === "activity") {
         const sub = k === "list" && D.some(t => /^\s/.test(t)), auto = k === "outcomes";
         const n = D.length, extra = k === "activity" ? 0.85 : 0, h = Math.min(1.25, (H - extra) / n - 0.13);
@@ -68,6 +81,65 @@
           tx(t.trim(), { x: X + (sub ? ind + 0.3 : 0.95), y, w: W - (sub ? ind + 0.45 : 1.15), h, fontSize: k === "activity" ? 19 : 22, bold: auto || (sub && !ind), valign: "middle" }, a);
         });
         if (k === "activity") { box(X, Y + H - 0.62, W, 0.58, C.accent1); tx([{ text: "Hand in: ", options: { bold: true, color: C.accent4 } }, { text: d.product }], { x: X + 0.3, y: Y + H - 0.62, w: W - 0.6, h: 0.58, fontSize: 18, color: C.background1, valign: "middle" }); }
+      } else if (k === "agenda") {
+        const n = D.length, h = Math.min(0.62, (H - 0.75) / n - 0.06), cw = 8.6, ax = X + 0.4;
+        D.forEach((t, i) => {
+          const y = Y + i * (h + 0.06);
+          s.addText(String(i + 1).padStart(2, "0"), { x: ax, y, w: 0.8, h, fontSize: 20, bold: true, color: C.accent4, fontFace: "Cambria", valign: "middle", margin: 0, ...nm([0, "fade"], "Number") });
+          tx(t[0], { x: ax + 0.85, y, w: cw - 2.3, h, fontSize: 19, valign: "middle", color: C.text1 }, [0, "fade"]);
+          tx(t[1] + " min", { x: ax + cw - 1.4, y, w: 1.4, h, fontSize: 19, bold: true, align: "right", valign: "middle", color: C.accent1 }, [0, "fade"]);
+          s.addShape("line", { x: ax + 0.85, y: y + h + 0.03, w: cw - 0.85, h: 0, line: { color: "D3DCDC", width: 0.75 }, ...nm([0, "fade"], "Rule") });
+        });
+        const ty = Y + n * (h + 0.06) + 0.1;
+        tx([{ text: "Total  ", options: { color: C.text1 } }, { text: D.reduce((a, t) => a + t[1], 0) + " minutes", options: { color: C.accent1 } }], { x: ax + 0.85, y: ty, w: cw - 0.85, h: 0.5, fontSize: 20, bold: true, align: "right", valign: "middle" }, [0, "fade"]);
+        box(X + cw + 0.9, Y, W - cw - 0.9, H - 0.2, C.background2, [0, "zoom"]); im("hourglass", X + cw + 0.9 + (W - cw - 0.9) / 2 - 0.9, Y + 0.7, 1.8, [0, "zoom"]);
+        tx("One 45-minute lesson", { x: X + cw + 1.1, y: Y + 2.8, w: W - cw - 1.3, h: 1.2, fontSize: 22, bold: true, color: C.accent1, align: "center", valign: "middle" }, [0, "fade"]);
+      } else if (k === "keyterms") {
+        const n = D.length, cols = n > 3 ? 2 : 1, rows = Math.ceil(n / cols), gw = (W - 0.35 * (cols - 1)) / cols, h = (H - 0.18 * (rows - 1)) / rows;
+        D.forEach((t, i) => {
+          const x = X + (i % cols) * (gw + 0.35), y = Y + Math.floor(i / cols) * (h + 0.18), a = [i + 1, "fade"];
+          box(x, y, gw, h, C.background2, a); s.addShape("rect", { x, y, w: 0.09, h, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 }, ...nm(a, "Mark") });
+          tx([{ text: t[0], options: { bold: true, fontSize: n > 4 ? 20 : 23, color: C.accent1, breakLine: true } }, { text: t[1], options: { fontSize: n > 4 ? 17 : 20 } }], { x: x + 0.35, y: y + 0.08, w: gw - 0.55, h: h - 0.16, valign: "middle" }, a);
+        });
+      } else if (k === "summary") {
+        const n = D.length, h = Math.min(1.25, (H - 0.95) / n - 0.15);
+        D.forEach((t, i) => {
+          const y = Y + i * (h + 0.15), a = [i + 1, "wipe"];
+          im("tick", X, y + h / 2 - 0.3, 0.6, a);
+          tx(t, { x: X + 0.9, y, w: W - 0.9, h, fontSize: 22, valign: "middle" }, a);
+        });
+        box(X, Y + H - 0.8, W, 0.72, C.text2, [n + 1, "fade"]);
+        tx([{ text: "Check yourself:  ", options: { bold: true, color: C.accent4 } }, { text: "can you now " + (d.outs || l.out).map(o => o.charAt(0).toLowerCase() + o.slice(1)).join("; ") + "?" }], { x: X + 0.3, y: Y + H - 0.8, w: W - 0.6, h: 0.72, fontSize: (d.outs || l.out).join().length > 150 ? 14 : 16, color: C.background1, valign: "middle" }, [n + 1, "fade"]);
+      } else if (k === "examtip") {
+        const q = D, lw = 6.6, rw = W - lw - 0.35;
+        box(X, Y, lw, H, C.text2, [0, "fade"]);
+        tx([{ text: `Exam-style question  (${q[1]} marks)`, options: { bold: true, color: C.accent4, fontSize: 18, breakLine: true } }, { text: " ", options: { fontSize: 8, breakLine: true } }, { text: q[0], options: { fontSize: q[0].length > 170 ? 20 : q[0].length > 110 ? 24 : 27, bold: true } }], { x: X + 0.4, y: Y + 0.35, w: lw - 0.8, h: H - 1.7, color: C.background1 }, [0, "fade"]);
+        tx([{ text: "Tip:  ", options: { bold: true, color: C.accent4 } }, { text: d.tip }], { x: X + 0.4, y: Y + H - 1.25, w: lw - 0.8, h: 1.0, fontSize: 16, color: C.background1, valign: "bottom" }, [0, "fade"]);
+        const rx = X + lw + 0.35;
+        box(rx, Y, rw, H, C.background2, [1, "fade"]);
+        tx([{ text: "What earns the marks", options: { bold: true, color: C.accent1, fontSize: 19, breakLine: true } }, { text: " ", options: { fontSize: 8, breakLine: true } }, { text: q[2], options: { fontSize: q[2].length > 240 ? 16 : q[2].length > 150 ? 18 : 20 } }], { x: rx + 0.35, y: Y + 0.35, w: rw - 0.7, h: H - 0.7 }, [1, "fade"]);
+      } else if (k === "notes") {
+        const lines = D.reduce((a, r) => a + Math.max(1, Math.ceil([].concat(r[1]).join("").length / 85)), 0);
+        const fs = Math.max(15, Math.min(24, Math.floor((H - 0.3) * 72 / 1.5 / lines))), lh = fs * 1.5 / 72;
+        for (let y = Y + lh; y < Y + H - 0.05; y += lh) s.addShape("line", { x: X, y, w: W, h: 0, line: { color: "CFE0F0", width: 0.75 }, objectName: "Ruled line" });
+        s.addShape("line", { x: X + 0.75, y: Y - 0.1, w: 0, h: H + 0.05, line: { color: "E8A0A0", width: 1.25 }, objectName: "Margin" });
+        const runs = [];
+        D.forEach((r, i) => {
+          const last = i === D.length - 1, txt = [].concat(r[1]);
+          if (r[0]) runs.push({ text: r[0] + "  ", options: { bold: true, color: C.accent1 } });
+          if (r[2] === "h") runs.push({ text: txt[0], options: { bold: true, color: C.accent1, breakLine: !last } });
+          else if (txt.length > 1) { runs.push({ text: txt[0], options: { bold: true } }); runs.push({ text: txt[1], options: { breakLine: !last } }); }
+          else runs.push({ text: txt[0], options: { italic: r[2] === "i", color: r[2] === "i" ? C.accent6 : C.text1, breakLine: !last } });
+        });
+        tx(runs, { x: X + 0.95, y: Y + 0.02, w: W - 1.05, h: H - 0.1, fontSize: fs, lineSpacing: Math.round(fs * 1.5), valign: "top" });
+        if (d.note) tx(d.note, { x: X, y: Y + H - 0.4, w: W, h: 0.4, fontSize: 14, italic: true, color: C.accent6 });
+      } else if (k === "task") {
+        const lw = 8.2;
+        box(X, Y, lw, H - 0.2, C.background2, [0, "fade"]); s.addShape("rect", { x: X, y: Y, w: 0.1, h: H - 0.2, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 }, ...nm([0, "fade"], "Mark") });
+        tx([{ text: "Your task", options: { bold: true, color: C.accent1, fontSize: 22, breakLine: true } }, { text: " ", options: { fontSize: 10, breakLine: true } }, { text: D, options: { fontSize: D.length > 160 ? 24 : 28 } }], { x: X + 0.5, y: Y + 0.4, w: lw - 0.9, h: H - 1.0, valign: "top" }, [0, "fade"]);
+        const rx = X + lw + 0.35, rw = W - lw - 0.35;
+        box(rx, Y, rw, H - 0.2, C.text2, [0, "zoom"]); im("hourglass", rx + rw / 2 - 0.8, Y + 0.6, 1.6, [0, "zoom"]);
+        tx([{ text: "15", options: { fontSize: 66, bold: true, color: C.background1, breakLine: true } }, { text: "minutes", options: { fontSize: 22, color: C.accent4 } }], { x: rx, y: Y + 2.4, w: rw, h: 2.2, align: "center", valign: "middle" }, [0, "fade"]);
       } else if (k === "starter") {
         tx(D, { x: X, y: Y + 0.1, w: 7.5, h: 4.0, fontSize: D.length > 130 ? 28 : 32, bold: true, color: C.background1, valign: "middle" }, [0, "fade"]);
         box(8.75, 1.95, 3.9, 3.9, C.background1, [0, "zoom"]); im(d.img, 9.3, 2.5, 2.8, [0, "zoom"]);
@@ -99,7 +171,7 @@
           tx(t[1], { x: x + 0.15, y: Y + 2.95, w: w - 0.3, h: 1.6, fontSize: 17, align: "center" }, [a, "fade"]);
         });
       } else if (k === "code") {
-        const L = D.split("\n"), n = L.length, m = Math.max(...L.map(t => t.length)), side = n <= 13, w = side ? 8.7 : W;
+        const L = D.split("\n"), n = L.length, m = Math.max(...L.map(t => t.length)), side = n <= 13 && !d.nb, w = side ? 8.7 : W;
         const fs = Math.floor(Math.min(24, (H - 0.95) * 72 / 1.2 / n, (w - 0.8) * 72 / 0.602 / m)), h = Math.min(H, n * fs * 1.2 / 72 + 0.95);
         box(X, Y, w, h, C.text2, [0, "fade"]);
         ["FF6058", "FFBD2E", "28CA42"].forEach((c, i) => s.addShape("ellipse", { x: X + 0.3 + i * 0.28, y: Y + 0.2, w: 0.17, h: 0.17, fill: { color: c }, line: { color: c, width: 0.5 }, ...nm([0, "fade"], "Dot") }));
