@@ -39,7 +39,7 @@
     durOf(G.yt).then(async dur => {
       await loadScript(HB + "/player/main.bundle.js");
       CUR = IVBUILD.build(G, n, dur).content; $("gh").innerHTML = "";
-      await new H5PStandalone.H5P($("gh"), { id: "game-" + n, h5pJsonPath: HB, librariesPath: HB, contentJsonPath: HB + "/game", frameJs: HB + "/player/frame.bundle.js", frameCss: HB + "/player/styles/h5p.css", fullScreen: true, frame: false, icon: false });
+      await new H5PStandalone.H5P($("gh"), { id: "game-" + n, h5pJsonPath: HB, librariesPath: HB, contentJsonPath: HB + "/game", frameJs: HB + "/player/frame.bundle.js", frameCss: HB + "/player/styles/h5p.css", fullScreen: true, frame: false, icon: false, embedType: "div" });
       CUR = null;
       H5P.externalDispatcher.on("xAPI", ev => {
         const s = ev.data?.statement, id = s?.object?.id || "", r = s?.result; if (!r || !/subContentId=/.test(id) || !V.isConnected) return; const k = id.split("subContentId=")[1];
