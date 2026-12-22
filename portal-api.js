@@ -31,12 +31,12 @@
       },
       async open(f) { const { data, error } = await sb.storage.from("work").createSignedUrl(f.path, 120, { download: f.name }); fail(error); location.href = data.signedUrl; },
       review: r => one(sb.from("reviews").upsert(r)),
-      add: students => fn({ action: "add", students }).then(d => d.results), reset: (id, password) => fn({ action: "reset", id, password }), remove: id => fn({ action: "remove", id })
+      add: async students => { const R = (await fn({ action: "add", students: students.map(({ class_group, ...x }) => x) })).results; const by = {}; students.forEach(s => { if (s.class_group && R.find(r => r.username === s.username)?.ok) (by[s.class_group] ||= []).push(s.username); }); for (const g in by) await one(sb.from("profiles").update({ class_group: g }).in("username", by[g]).select("id")); return R; }, reset: (id, password) => fn({ action: "reset", id, password }), remove: id => fn({ action: "remove", id }), setClass: async (ids, class_group) => { await one(sb.from("profiles").update({ class_group: class_group || null }).in("id", ids).select("id")); }
     };
   }
   function demo() {
     const day = n => new Date(Date.now() - n * 864e5).toISOString(), P = (id, full_name, exam_year) => ({ id, username: id, full_name, exam_year, role: "student", must_change: false });
-    const D = { profiles: [{ id: "t", full_name: "Ms. Tisha Cox", role: "teacher" }, P("student1", "Sample Student One", 2028), P("student2", "Sample Student Two", 2027), P("student3", "Sample Student Three", 2028)], subs: [], reviews: [], drafts: [] };
+    const D = { profiles: [{ id: "t", full_name: "Ms. Tisha Cox", role: "teacher" }, { ...P("student1", "Sample Student One", 2028), class_group: "402" }, { ...P("student2", "Sample Student Two", 2027), class_group: "501" }, { ...P("student3", "Sample Student Three", 2028), class_group: "402" }], subs: [], reviews: [], drafts: [] };
     let n = 0; const S = (student, task, attempt, status, d, extract) => { const id = "s" + ++n; D.subs.push({ id, student, task, attempt, status, comment: "", created_at: day(d), extract: extract || "", files: [{ name: task + "-work.docx", size: 48000, path: "" }] }); return id; };
     const R = (submission, scores, outcome, feedback) => D.reviews.push({ submission, scores, mark: scores.reduce((a, b) => a + b, 0), outcome, feedback, released: true });
     R(S("student1", "p1", 1, "returned", 20), [2, 3, 2, 1, 2], "returned", "Good list of needs. Each device needs a reason linked to the clinic, and the validation checks need exact limits.");
@@ -70,7 +70,7 @@
       async submit(me, task, comment, files, extract) { const a = D.subs.filter(s => s.student === me.id && s.task === task).length + 1, id = S(me.id, task, a, "submitted", 0, extract); Object.assign(D.subs.at(-1), { comment, files: files.map(f => ({ name: f.name, size: f.size })) }); return id; },
       open: async () => { throw Error("Files open here once the portal is switched on."); },
       async review(r) { const i = D.reviews.findIndex(x => x.submission === r.submission); i < 0 ? D.reviews.push(r) : D.reviews[i] = r; D.subs.find(s => s.id === r.submission).status = r.released ? r.outcome : "submitted"; },
-      async add(l) { return l.map(s => { if (D.profiles.some(p => p.username === s.username)) return { username: s.username, error: "Username already used." }; D.profiles.push({ ...P(s.username, s.full_name, s.exam_year) }); return { username: s.username, ok: true }; }); }, reset: async () => { }, async remove(id) { D.profiles = D.profiles.filter(p => p.id !== id); D.subs = D.subs.filter(s => s.student !== id); }
+      async add(l) { return l.map(s => { if (D.profiles.some(p => p.username === s.username)) return { username: s.username, error: "Username already used." }; D.profiles.push({ ...P(s.username, s.full_name, s.exam_year), class_group: s.class_group || null }); return { username: s.username, ok: true }; }); }, async setClass(ids, g) { D.profiles.forEach(p => { if (ids.includes(p.id)) p.class_group = g || null; }); }, reset: async () => { }, async remove(id) { D.profiles = D.profiles.filter(p => p.id !== id); D.subs = D.subs.filter(s => s.student !== id); }
     };
   }
   window.API = location.hash === "#demo" || !C.url ? demo() : real();
